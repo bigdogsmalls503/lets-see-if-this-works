@@ -1,0 +1,50 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    editor:
+      preview: false
+    files:
+      - file: "data/settings.json"
+        label: "General & AdSense"
+        name: "site_settings"
+        fields:
+          - { label: "Site Title", name: "site_title", widget: "string", default: "NewQuizMaster" }
+          - { label: "Tagline", name: "tagline", widget: "string", default: "Find out your weird, wild, and wonderful name!" }
+          - label: "AdSense"
+            name: "adsense"
+            widget: "object"
+            fields:
+              - { label: "Publisher ID (ca-pub-...)", name: "client", widget: "string", default: "" }
+              - { label: "Home Top Ad Slot", name: "home_top_slot", widget: "string", default: "" }
+              - { label: "Home Bottom Ad Slot", name: "home_bottom_slot", widget: "string", default: "" }
+
+  - name: "quizzes"
+    label: "Quizzes"
+    label_singular: "Quiz"
+    editor:
+      preview: false
+    files:
+      - file: "data/quizzes.json"
+        label: "All Quizzes"
+        name: "all_quizzes"
+        fields:
+          - label: "Quiz Cards"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.label}} → {{fields.href}}"
+            allow_add: true
+            collapsed: false
+            fields:
+              - { label: "ID (slug)", name: "id", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Link (href)", name: "href", widget: "string" }
+              - { label: "Show on Hub?", name: "published", widget: "boolean", default: true }

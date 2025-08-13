@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "alien",
+      "label": "\ud83d\udc7d Alien Name Generator",
+      "href": "alien-quiz/alienquiz.html",
+      "published": true
+    },
+    {
+      "id": "hillbilly",
+      "label": "\ud83e\udd20 Hillbilly Name Generator",
+      "href": "hillbilly-quiz/question1.html",
+      "published": true
+    },
+    {
+      "id": "superhero",
+      "label": "\ud83e\uddb8\u200d\u2642\ufe0f Superhero Name Generator",
+      "href": "superhero-quiz/question1.html",
+      "published": true
+    }
+  ]
+}

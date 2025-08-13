@@ -1,0 +1,9 @@
+{
+  "site_title": "NewQuizMaster",
+  "tagline": "Find out your weird, wild, and wonderful name!",
+  "adsense": {
+    "client": "ca-pub-YOURID",
+    "home_top_slot": "TOP_SLOT_ID",
+    "home_bottom_slot": "BOTTOM_SLOT_ID"
+  }
+}

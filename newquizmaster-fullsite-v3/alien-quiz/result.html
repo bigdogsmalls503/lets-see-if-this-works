@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Alien Result</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="quiz.js"></script>
+  <script>
+    const ARCH = {
+  "Nebulor": { "img": "https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=900&h=900&q=80",
+               "desc": "Nebulor drifters are mist-born beings who surf stellar winds and speak in shimmering light." },
+  "Crysalin": { "img": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&h=900&q=80",
+                "desc": "Crystal-bodied intellects that refract thoughts into a thousand brilliant plans." },
+  "Scaldrak": { "img": "https://images.unsplash.com/photo-1514511831306-29b89f4d0f6b?auto=format&fit=crop&w=900&h=900&q=80",
+                "desc": "Warm-blooded hunters with scales like armored constellations—fierce, loyal, unstoppable." },
+  "Mechari": { "img": "https://images.unsplash.com/photo-1501527459-9d08f2f1a3f1?auto=format&fit=crop&w=900&h=900&q=80",
+               "desc": "Cyber-organic tinkerers whose minds hum in perfect sync with warp engines." },
+  "Orionette": { "img": "https://images.unsplash.com/photo-1473929737067-4a11689950b1?auto=format&fit=crop&w=900&h=900&q=80",
+                 "desc": "Star-dancing empaths who weave constellations into lullabies." },
+  "Kelpite": { "img": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&h=900&q=80",
+               "desc": "Tide-born navigators that read gravity waves like sheet music." },
+  "Xarthian": { "img": "https://images.unsplash.com/photo-1520975922284-9c1c1b0f0f1f?auto=format&fit=crop&w=900&h=900&q=80",
+                "desc": "Quantum strategists with minds that branch across probabilities." },
+  "Vortexian": { "img": "https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&h=900&q=80",
+                 "desc": "Whirlwind nomads who fold space with a flick of their wrists." }
+};
+    document.addEventListener('DOMContentLoaded', () => {
+      const result = computeResult();
+      const wrap = document.getElementById('result');
+      if (!result || !ARCH[result]) {
+        wrap.innerHTML = '<p>Looks like you jumped to results too soon. Try the quiz again!</p>';
+        return;
+      }
+      const data = ARCH[result];
+      wrap.innerHTML = `
+        <span class="badge">You are...</span>
+        <h1>$RESULT$</h1>
+        <img src="${data.img}" alt="Alien result" onerror="this.src='https://images.unsplash.com/photo-1447433819943-74a20887a81e?auto=format&fit=crop&w=900&h=900&q=60'">
+        <p>${data.desc}</p>
+        <div class="actions">
+          <a class="btn" href="question1.html" onclick="resetQuiz()">Retake Quiz</a>
+          <a class="btn secondary" href="/index.html">Go to Home</a>
+        </div>
+      `.replace('$RESULT$', result);
+    });
+  </script>
+</head>
+<body class="bg-q9">
+  <div class="container">
+    <div class="result-wrap" id="result">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</body>
+</html>
